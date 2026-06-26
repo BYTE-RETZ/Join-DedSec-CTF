@@ -8,9 +8,8 @@ The room focuses on:
 
 - source-code review
 - media analysis
-- OSINT-style clue solving
 - Basic cryptography
-
+- Basic web knowledge
 
 ## How to start the lab.
 
