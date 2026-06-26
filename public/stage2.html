@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stage 2</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/hub.html" class="brand">Back to board</a>
+      <span>Stage 02</span>
+    </header>
+    <main class="stage-page split">
+      <section class="mission">
+        <p class="eyebrow danger">session forgery</p>
+        <h1>Marcus lost admin access.</h1>
+        <p>
+          Prime_Eight hijacked the session system and pushed Marcus out of admin. Lenny's low-privilege
+          token was left behind. Throw out lenny from this token and grant marcus admin access.
+          Marcus says the token is signed with the secret word "dedsec".
+        </p>
+        <pre class="hash-box">lenny_token:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoibGVubnkiLCJyb2xlIjoidmlzaXRvciJ9.-VuUA10v2WEpggmBSX3GTpBBpz3pa5_REdLqsnpBHjw</pre>
+        <!-- Hint: session claims are readable before they are trusted. -->
+        <!-- Hint: user=marcus, role=admin. The signing secret is weaker than DedSec would like. -->
+      </section>
+      <section class="login-shell compact">
+        <form class="form-grid" data-form="stage2">
+          <label>
+            Recovery token
+            <input name="token" autocomplete="off" required>
+          </label>
+          <button class="button primary" type="submit">Unlock shard 3</button>
+        </form>
+        <p class="response" data-response></p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

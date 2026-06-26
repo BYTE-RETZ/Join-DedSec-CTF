@@ -1,0 +1,388 @@
+:root {
+  color-scheme: dark;
+  --bg: #020304;
+  --panel: rgba(6, 10, 13, 0.94);
+  --panel-2: rgba(10, 15, 20, 0.96);
+  --text: #e8fff8;
+  --muted: #84958f;
+  --green: #00ff7b;
+  --cyan: #17d8ff;
+  --red: #ff244f;
+  --yellow: #ffd84a;
+  --line: rgba(23, 216, 255, 0.22);
+  --danger-line: rgba(255, 36, 79, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(255, 36, 79, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 216, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 36, 79, 0.16), transparent 34%),
+    var(--bg);
+  background-size: 36px 36px, 36px 36px, auto, auto;
+  color: var(--text);
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 50%, rgba(0, 0, 0, 0.18) 50%),
+    radial-gradient(circle at 50% -20%, rgba(23, 216, 255, 0.18), transparent 42%);
+  background-size: 100% 4px, auto;
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+}
+
+.hero,
+.terminal-page,
+.hub,
+.stage-page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.signal-panel,
+.login-shell,
+.asset-card,
+.stage-card,
+.glitch-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px rgba(0, 255, 123, 0.04), 0 26px 90px rgba(0, 0, 0, 0.76);
+}
+
+.signal-panel::before,
+.login-shell::before,
+.asset-card::before,
+.stage-card::before,
+.glitch-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 3px;
+  content: "";
+  background: var(--red);
+  box-shadow: 72px 0 0 var(--cyan);
+}
+
+.signal-panel,
+.login-shell,
+.glitch-card {
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.signal-panel {
+  border-color: var(--danger-line);
+}
+
+.signal-panel h1,
+.login-shell h1,
+.hub-intro h1,
+.mission h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 2px 0 rgba(255, 36, 79, 0.7), -2px 0 rgba(23, 216, 255, 0.5);
+}
+
+.mission h1,
+.hub-intro h1,
+.login-shell h1 {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+}
+
+.signal-panel p,
+.login-shell p,
+.mission p,
+.asset-card p,
+.stage-card p,
+.glitch-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow.danger {
+  color: var(--red);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  background: rgba(23, 216, 255, 0.07);
+  font: inherit;
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 22px rgba(0, 255, 123, 0.2);
+}
+
+.button.primary {
+  border-color: var(--red);
+  color: white;
+  background: linear-gradient(90deg, #b00025, #ff244f 50%, #2a0b12);
+}
+
+.glitch-card {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--panel-2);
+}
+
+.status {
+  color: var(--yellow);
+  font-weight: 900;
+}
+
+.ascii-mask {
+  color: var(--cyan);
+  font-size: 4rem;
+  text-shadow: 3px 0 var(--red), -3px 0 var(--green);
+}
+
+.terminal-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 0;
+}
+
+.login-shell {
+  width: min(720px, 100%);
+}
+
+.login-shell.compact {
+  padding: 28px;
+}
+
+.form-grid,
+.shard-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid rgba(132, 149, 143, 0.36);
+  background: #000;
+  color: var(--green);
+  padding: 0 12px;
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.response {
+  min-height: 28px;
+  color: var(--red);
+  font-weight: 900;
+}
+
+.response.success {
+  color: var(--green);
+}
+
+.topbar {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--danger-line);
+  background: rgba(2, 3, 4, 0.94);
+}
+
+.brand {
+  color: var(--green);
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hub,
+.stage-page {
+  padding: 48px 0;
+}
+
+.hub-intro {
+  margin-bottom: 28px;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stage-card {
+  min-height: 188px;
+  padding: 22px;
+  text-decoration: none;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.stage-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red);
+  box-shadow: 0 0 28px rgba(255, 36, 79, 0.2);
+}
+
+.stage-card span {
+  color: var(--cyan);
+  font-weight: 900;
+}
+
+.stage-card h2,
+.asset-card h2,
+.glitch-card h2 {
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.stage-card.locked {
+  border-color: rgba(255, 216, 74, 0.48);
+}
+
+.stage-page.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.download-grid.single {
+  grid-template-columns: minmax(0, 520px);
+}
+
+.asset-card {
+  padding: 24px;
+}
+
+.hash-box {
+  overflow-x: auto;
+  border: 1px solid var(--danger-line);
+  background: #000;
+  padding: 18px;
+  color: var(--yellow);
+}
+
+.shard-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.shard-grid button {
+  grid-column: 1 / -1;
+}
+
+.victory-shell {
+  border-color: var(--green);
+  text-align: left;
+}
+
+.flag-vault {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0;
+  padding: 18px;
+  border: 1px solid rgba(0, 255, 123, 0.5);
+  background: #000;
+}
+
+.flag-vault span {
+  color: var(--cyan);
+  font-weight: 900;
+}
+
+.flag-vault code {
+  color: var(--green);
+  font-size: clamp(1rem, 3vw, 1.55rem);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .stage-page.split,
+  .stage-grid,
+  .download-grid,
+  .shard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 32px 0;
+  }
+
+  .signal-panel h1,
+  .login-shell h1,
+  .hub-intro h1,
+  .mission h1 {
+    font-size: 2.35rem;
+    line-height: 1;
+  }
+}
