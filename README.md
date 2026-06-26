@@ -14,6 +14,10 @@ The room focuses on:
 
 ## How to start the lab.
 
+```bash
+git clone https://github.com/BYTE-RETZ/Join-DedSec-CTF.git
+```
+
 Make sure you have node installed on your pc.
 
 ```bash
